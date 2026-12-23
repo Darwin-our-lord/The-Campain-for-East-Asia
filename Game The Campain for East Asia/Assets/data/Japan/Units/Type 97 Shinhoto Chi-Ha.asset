@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cda8463370b935d4eac6380b4e2fd71f, type: 3}
+  m_Name: Type 97 Shinhoto Chi-Ha
+  m_EditorClassIdentifier: Assembly-CSharp::Unit
+  unitName: "Type 97 Shinh\u014Dt\u014D Chi-Ha (1944)"
+  unitDesc: A Japanese medium tank introduced during World War II. Armed with a Type 1 47mm cannon and two Type 97 7.7mm machine guns. Features a five-man crew, diesel engine and riveted armour. An effective infantry support vehicle with limited protection against heavier enemy tanks.
+  nationality: 0
+  specialCapabilities: 05000000i
+  capabilityPointAllowance: 30
+  UntrainedRating: 40
+  ExperiencedRating: 60
+  AAUntrainedRating: 10
+  AAExperiencedRating: 10
+  ATUntrainedRating: 50
+  ATExperiencedRating: 60
+  waterConsumption: 15
+  foodconsumption: 5
+  AmmunitionConsumption: 3
+  fuelConsumption: 11
+  reliabilityRating: 2
