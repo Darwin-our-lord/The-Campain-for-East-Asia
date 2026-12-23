@@ -82,12 +82,13 @@ public class Unit : ScriptableObject
     public int foodconsumption;
     public int AmmunitionConsumption;
 
+    [Tooltip("put at 0 for no effect")]
     public int fuelConsumption;
 
 
     [Header("--For some units only--")]
 
-    [Tooltip("How likely a vehicle is to breakdown during movement")]
+    [Tooltip("How likely a vehicle is to breakdown during movement, put at 0 for no effect")]
     public int reliabilityRating;
 
 
