@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cda8463370b935d4eac6380b4e2fd71f, type: 3}
+  m_Name: Type 89 50mm Grenade Discharger Team
+  m_EditorClassIdentifier: Assembly-CSharp::Unit
+  unitName: Type 89 50mm Grenade Discharger Team
+  unitDesc: A three-man Japanese infantry support team operating a Type 89 50mm grenade discharger. Used to provide indirect fire support against enemy infantry, machine-gun positions and fortified positions. The weapon can fire high-explosive shells, adapted hand grenades and smoke ammunition. Two crew members carry rifles, while the ammunition bearer carries a bayonet.
+  nationality: 0
+  specialCapabilities: 06000000i
+  capabilityPointAllowance: 20
+  UntrainedRating: 40
+  ExperiencedRating: 50
+  AAUntrainedRating: 0
+  AAExperiencedRating: 0
+  ATUntrainedRating: 0
+  ATExperiencedRating: 0
+  waterConsumption: 9
+  foodconsumption: 3
+  AmmunitionConsumption: 2
+  fuelConsumption: 0
+  reliabilityRating: 0

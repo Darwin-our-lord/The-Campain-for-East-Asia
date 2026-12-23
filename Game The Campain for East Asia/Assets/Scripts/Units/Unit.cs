@@ -7,7 +7,8 @@ public enum SpecialCapabilities
     Airborne,
     ParaDrop,
     Reconnaissance,
-    Armored
+    Armored,
+    IndirectFire
 }
 public enum nationality
 {
