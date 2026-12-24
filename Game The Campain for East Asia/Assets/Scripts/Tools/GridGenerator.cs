@@ -59,6 +59,7 @@ public class GridGenerator : MonoBehaviour
                     clone.GetComponentInChildren<MeshRenderer>().material = watermat;
                 }
 
+                i++;
                 if (i >= 20)
                 {
                     //make chunk
@@ -100,9 +101,11 @@ public class GridGenerator : MonoBehaviour
 
                     i = 0;
                 }
-                i++;
             }
         }
+
+        ChunkManager.instance.SetChunkParents();
+        ChunkManager.instance.SettleChunksVisual();
     }
 
 

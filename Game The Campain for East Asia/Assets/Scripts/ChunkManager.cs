@@ -36,7 +36,7 @@ public class ChunkManager : MonoBehaviour
 
         foreach (GameObject chunkParent in chunkParents)
         {
-            if (Vector3.Distance(chunkParent.transform.position, playerCamera.transform.position) > 40f)
+            if (Vector3.Distance(chunkParent.transform.GetChild(0).GetChild(0).transform.position, playerCamera.transform.position) > 40f)
             {
                 chunkParent.transform.GetChild(1).gameObject.SetActive(true);
 

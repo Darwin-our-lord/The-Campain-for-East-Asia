@@ -39,10 +39,10 @@ public class CameraController : MonoBehaviour
             transform.Rotate(Vector3.up, rotationX, Space.World);
             transform.Rotate(Vector3.right, rotationY, Space.Self);
         }
-        if(Vector3.Distance(transform.position,lastChunkUpdatePos) > 3)
+        if(Vector3.Distance(transform.position,lastChunkUpdatePos) > 5)
         {
-            ChunkManager.instance.SettleChunksVisual();
             lastChunkUpdatePos = transform.position;
+            ChunkManager.instance.SettleChunksVisual();
         }
 
 
