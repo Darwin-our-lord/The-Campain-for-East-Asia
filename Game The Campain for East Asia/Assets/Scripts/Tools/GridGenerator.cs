@@ -4,7 +4,8 @@ using UnityEngine;
 public class GridGenerator : MonoBehaviour
 {
     [SerializeField] GameObject prefab;
-    [SerializeField] GameObject ChunkParentPrefab;
+    [SerializeField] GameObject emptyPrefab;
+    [SerializeField] GameObject chunkPrefab;
     [SerializeField] Transform parent;
 
     [SerializeField] Texture2D heightmap;
@@ -23,13 +24,13 @@ public class GridGenerator : MonoBehaviour
     {
         int i = 0; //used for the chunk stuff
 
-        Transform FullChunkParent = Instantiate(ChunkParentPrefab, parent).transform;
+        Transform FullChunkParent = Instantiate(emptyPrefab, parent).transform;
         FullChunkParent.gameObject.name = $"Chunk : 0, 0";
 
-        Transform detailParent = Instantiate(ChunkParentPrefab, FullChunkParent).transform;
+        Transform detailParent = Instantiate(emptyPrefab, FullChunkParent).transform;
         detailParent.gameObject.name = $"Detailed";
 
-        Transform chunkParent = Instantiate(ChunkParentPrefab, FullChunkParent).transform;
+        Transform chunkParent = Instantiate(emptyPrefab, FullChunkParent).transform;
         chunkParent.gameObject.name = $"Chunked";
 
         for (int row = 0; row < rows; row++)
@@ -60,14 +61,39 @@ public class GridGenerator : MonoBehaviour
 
                 if (i >= 20)
                 {
-                    FullChunkParent = Instantiate(ChunkParentPrefab, parent).transform;
+                    //make chunk
+                    MeshFilter[] meshFilters = detailParent.GetComponentsInChildren<MeshFilter>();
+                    CombineInstance[] instances = new CombineInstance[meshFilters.Length];
+
+                    for (int j = 0; j < meshFilters.Length; j++)
+                    {
+                        var meshFilter = meshFilters[j];
+
+                        instances[j] = new CombineInstance
+                        {
+                            mesh = meshFilter.sharedMesh,
+                            transform = meshFilter.transform.localToWorldMatrix,
+                        };
+
+                        //meshFilter.gameObject.SetActive(false);
+                    }
+
+                    Mesh combinedMesh = new Mesh();
+                    combinedMesh.CombineMeshes(instances);
+
+                    GameObject chunk = Instantiate(chunkPrefab, chunkParent);
+                    chunk.gameObject.name = "ChunkObj";
+                    chunk.GetComponent<MeshFilter>().mesh = combinedMesh;
+
+                    //new parent!
+                    FullChunkParent = Instantiate(emptyPrefab, parent).transform;
                     FullChunkParent.gameObject.name = $"Chunk : {row}, {col}";
                     FullChunkParent.transform.localPosition = new Vector3(x, 0, z);
 
-                    detailParent = Instantiate(ChunkParentPrefab, FullChunkParent).transform;
+                    detailParent = Instantiate(emptyPrefab, FullChunkParent).transform;
                     detailParent.gameObject.name = $"Detailed";
 
-                    chunkParent = Instantiate(ChunkParentPrefab, FullChunkParent).transform;
+                    chunkParent = Instantiate(emptyPrefab, FullChunkParent).transform;
                     chunkParent.gameObject.name = $"Chunked";
 
                     i = 0;

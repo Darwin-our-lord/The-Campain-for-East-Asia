@@ -426,6 +426,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridGenerator
   prefab: {fileID: 6993195994004297588, guid: 6d453b16fe0455848a628857d0c48247, type: 3}
+  emptyPrefab: {fileID: 1005624094990850567, guid: 8544eb1042305584384ec51e84f770f8, type: 3}
+  chunkPrefab: {fileID: 4481333262380407892, guid: 5c76a209ee4da6d43a1fc7db92bdd864, type: 3}
   parent: {fileID: 1589736890}
   heightmap: {fileID: 2800000, guid: 04968ce278ebfc7498956d7ab90fedd1, type: 3}
   watermat: {fileID: 2100000, guid: 41f1fcec49aea814f9987bb91566020b, type: 2}
@@ -473,7 +475,7 @@ Transform:
   m_GameObject: {fileID: 1589736889}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.57547, y: -31.95886, z: -50.12545}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -529,6 +531,6 @@ SceneRoots:
   m_Roots:
   - {fileID: 526280626}
   - {fileID: 330585546}
+  - {fileID: 1815949352}
   - {fileID: 410087041}
   - {fileID: 1589736890}
-  - {fileID: 1815949352}
