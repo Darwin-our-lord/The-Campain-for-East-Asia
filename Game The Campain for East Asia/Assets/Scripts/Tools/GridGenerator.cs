@@ -72,7 +72,7 @@ public class GridGenerator : MonoBehaviour
                         instances[j] = new CombineInstance
                         {
                             mesh = meshFilter.sharedMesh,
-                            transform = meshFilter.transform.localToWorldMatrix,
+                            transform = meshFilter.transform.localToWorldMatrix, //this line might be the problem
                         };
 
                         //meshFilter.gameObject.SetActive(false);
@@ -88,7 +88,7 @@ public class GridGenerator : MonoBehaviour
                     //new parent!
                     FullChunkParent = Instantiate(emptyPrefab, parent).transform;
                     FullChunkParent.gameObject.name = $"Chunk : {row}, {col}";
-                    FullChunkParent.transform.localPosition = new Vector3(x, 0, z);
+                    //FullChunkParent.transform.localPosition = new Vector3(x, 0, z);
 
                     detailParent = Instantiate(emptyPrefab, FullChunkParent).transform;
                     detailParent.gameObject.name = $"Detailed";
