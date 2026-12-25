@@ -32,23 +32,21 @@ public class ChunkManager : MonoBehaviour
         {
             SetChunkParents();
         }
-        Debug.Log("seettle chunks");
 
         foreach (GameObject chunkParent in chunkParents)
         {
-            if (Vector3.Distance(chunkParent.transform.GetChild(0).GetChild(0).transform.position, playerCamera.transform.position) > 40f)
+            int id = chunkParent.transform.GetChild(0).childCount / 2;
+            if (Vector3.Distance(chunkParent.transform.GetChild(0).GetChild(id).transform.position, playerCamera.transform.position) > 80f)
             {
                 chunkParent.transform.GetChild(1).gameObject.SetActive(true);
 
                 chunkParent.transform.GetChild(0).gameObject.SetActive(false); //detailed
-                Debug.Log("datils off");
             }
             else
             {
                 chunkParent.transform.GetChild(1).gameObject.SetActive(false);
 
                 chunkParent.transform.GetChild(0).gameObject.SetActive(true); //detailed
-                Debug.Log("datils on");
             }
         }
     }

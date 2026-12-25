@@ -435,6 +435,8 @@ MonoBehaviour:
   maxHeight: 4
   columns: 300
   rows: 300
+  rowsPrChunk: 30
+  columnsPrChunk: 30
 --- !u!4 &526280626
 Transform:
   m_ObjectHideFlags: 0

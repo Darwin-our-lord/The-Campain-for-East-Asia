@@ -1,5 +1,7 @@
 using Mono.Cecil.Cil;
+using System.Collections.Generic;
 using UnityEngine;
+using static UnityEngine.Rendering.DebugUI;
 
 public class GridGenerator : MonoBehaviour
 {
@@ -19,24 +21,38 @@ public class GridGenerator : MonoBehaviour
     [SerializeField] int columns = 3;
     [SerializeField] int rows = 3;
 
+    [SerializeField] int rowsPrChunk = 20;
+    [SerializeField] int columnsPrChunk = 20;
+
     [ContextMenu("Generate Grid")]
     private void GenerateGrid()
     {
-        int i = 0; //used for the chunk stuff
+        Dictionary<(int, int), Transform> fullChunkParentsDic = new Dictionary<(int, int), Transform>();
+        for (int rowrow = 0; rowrow < rows / rowsPrChunk; rowrow++)
+        {
+            for (int colcol = 0; colcol < columns / columnsPrChunk; colcol++)
+            {
+                Transform FullChunkParent = Instantiate(emptyPrefab, parent).transform;
+                FullChunkParent.gameObject.name = $"Chunk : {rowrow * rowsPrChunk}, {colcol * columnsPrChunk}";
+                FullChunkParent.gameObject.tag = "ChunkParent";
 
-        Transform FullChunkParent = Instantiate(emptyPrefab, parent).transform;
-        FullChunkParent.gameObject.name = $"Chunk : 0, 0";
+                fullChunkParentsDic.Add((rowrow* rowsPrChunk, colcol * columnsPrChunk), FullChunkParent);
 
-        Transform detailParent = Instantiate(emptyPrefab, FullChunkParent).transform;
-        detailParent.gameObject.name = $"Detailed";
+                Transform detailParent = Instantiate(emptyPrefab, FullChunkParent).transform;
+                detailParent.gameObject.name = $"Detailed";
 
-        Transform chunkParent = Instantiate(emptyPrefab, FullChunkParent).transform;
-        chunkParent.gameObject.name = $"Chunked";
+                Transform chunkParent = Instantiate(emptyPrefab, FullChunkParent).transform;
+                chunkParent.gameObject.name = $"Chunked";
+            }
+        }
 
         for (int row = 0; row < rows; row++)
         {
             for (int col = 0; col < columns; col++)
             {
+                Transform detailParent = fullChunkParentsDic[(Mathf.RoundToInt(row / rowsPrChunk) * rowsPrChunk, 
+                    Mathf.RoundToInt(col / columnsPrChunk) * columnsPrChunk)].GetChild(0);
+
                 float x = (col + (row % 2) * 0.5f) * 1.732f;
                 float z = row * 1.5f;
 
@@ -58,51 +74,39 @@ public class GridGenerator : MonoBehaviour
                 {
                     clone.GetComponentInChildren<MeshRenderer>().material = watermat;
                 }
-
-                i++;
-                if (i >= 20)
-                {
-                    //make chunk
-                    MeshFilter[] meshFilters = detailParent.GetComponentsInChildren<MeshFilter>();
-                    CombineInstance[] instances = new CombineInstance[meshFilters.Length];
-
-                    for (int j = 0; j < meshFilters.Length; j++)
-                    {
-                        var meshFilter = meshFilters[j];
-
-                        instances[j] = new CombineInstance
-                        {
-                            mesh = meshFilter.sharedMesh,
-                            transform = meshFilter.transform.localToWorldMatrix, 
-                        };
-
-                        //meshFilter.gameObject.SetActive(false); chunkamanger can manage thsi dw
-                    }
-
-                    Mesh combinedMesh = new Mesh();
-                    combinedMesh.CombineMeshes(instances);
-
-                    GameObject chunk = Instantiate(chunkPrefab, chunkParent);
-                    chunk.gameObject.name = "ChunkObj";
-                    chunk.GetComponent<MeshFilter>().mesh = combinedMesh;
-
-                    //new parent!
-                    FullChunkParent = Instantiate(emptyPrefab, parent).transform;
-                    FullChunkParent.gameObject.name = $"Chunk : {row}, {col}";
-                    FullChunkParent.gameObject.tag = "ChunkParent";
-
-                    //*FullChunkParent.transform.localPosition = new Vector3(x, 0, z);* (this code broke everything and has now been jailed)
-
-                    detailParent = Instantiate(emptyPrefab, FullChunkParent).transform;
-                    detailParent.gameObject.name = $"Detailed";
-
-                    chunkParent = Instantiate(emptyPrefab, FullChunkParent).transform;
-                    chunkParent.gameObject.name = $"Chunked";
-
-                    i = 0;
-                }
             }
         }
+
+        //make chunks!!
+        foreach (var input in fullChunkParentsDic)
+        {
+            Transform detailParent = input.Value.GetChild(0);
+            Transform chunkParent = input.Value.GetChild(1);
+            
+            MeshFilter[] meshFilters =  detailParent.GetComponentsInChildren<MeshFilter>();
+            CombineInstance[] instances = new CombineInstance[meshFilters.Length];
+
+            for (int j = 0; j < meshFilters.Length; j++)
+            {
+                var meshFilter = meshFilters[j];
+
+                instances[j] = new CombineInstance
+                {
+                    mesh = meshFilter.sharedMesh,
+                    transform = meshFilter.transform.localToWorldMatrix,
+                };
+
+                //meshFilter.gameObject.SetActive(false); chunkamanger can manage thsi dw
+            }
+
+            Mesh combinedMesh = new Mesh();
+            combinedMesh.CombineMeshes(instances);
+
+            GameObject chunk = Instantiate(chunkPrefab, chunkParent);
+            chunk.gameObject.name = "ChunkObj";
+            chunk.GetComponent<MeshFilter>().mesh = combinedMesh;
+        }
+
 
         ChunkManager.instance.SetChunkParents();
         ChunkManager.instance.SettleChunksVisual();
