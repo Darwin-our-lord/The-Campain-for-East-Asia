@@ -13,6 +13,10 @@ public class UnitController : MonoBehaviour
     private Material originalMaterialHighlight;
     private Transform highlightedOBJ;
 
+    public Material selectedMaterial;
+    private Material originalMaterialSelected;
+    private Transform selectedOBJ;
+
 
     private void Awake()
     {
@@ -21,25 +25,15 @@ public class UnitController : MonoBehaviour
 
     public void Update()
     {
-        Collider[] hitColliders = Physics.OverlapBox(gameObject.transform.position, transform.forward*15, transform.rotation, layerMask);
-        Collider newCurrentHover = null;
-        if (hitColliders != null)
+        Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+
+        Physics.Raycast(ray, out RaycastHit hit, 50f, layerMask);
+
+        Collider hitCollider = hit.collider;
+
+        if (hitCollider != null)
         {
-            foreach (Collider col in hitColliders)
-            {
-                if (newCurrentHover == null)
-                {
-                    newCurrentHover = col;
-                    Debug.Log("yes man");
-                }
-                else if(Vector3.Distance(col.gameObject.transform.position, transform.position) <
-                        Vector3.Distance(newCurrentHover.gameObject.transform.position, transform.position))
-                {
-                    newCurrentHover = col;
-                    Debug.Log("wow man2");
-                }
-            }
-            if (newCurrentHover == highlightedOBJ)
+            if (hitCollider.transform == highlightedOBJ && !SelectAction.WasPressedThisFrame() || hitCollider.transform == selectedOBJ)
             {
                 return;
             }
@@ -49,7 +43,7 @@ public class UnitController : MonoBehaviour
             }
 
             //highlight the object
-            highlightedOBJ = newCurrentHover.transform;
+            highlightedOBJ = hitCollider.transform;
 
             originalMaterialHighlight = highlightedOBJ.GetComponent<MeshRenderer>().material;
 
@@ -59,8 +53,15 @@ public class UnitController : MonoBehaviour
             if (SelectAction.WasPressedThisFrame())
             {
                 //actually select the object
+                ResetLastHovered();
 
+                if (selectedOBJ != null) ResetLastSelected();
 
+                selectedOBJ = hitCollider.transform;
+
+                originalMaterialSelected = selectedOBJ.GetComponent<MeshRenderer>().material;
+
+                selectedOBJ.GetComponent<MeshRenderer>().material = selectedMaterial;
             }
         }
         else
@@ -72,9 +73,16 @@ public class UnitController : MonoBehaviour
     {
         if (highlightedOBJ == null) return;
         highlightedOBJ.GetComponent<MeshRenderer>().material = originalMaterialHighlight;
-        originalMaterialHighlight = null;
 
+        originalMaterialHighlight = null;
         highlightedOBJ = null;
+    }
+    void ResetLastSelected()
+    {
+        selectedOBJ.GetComponent<MeshRenderer>().material = originalMaterialSelected;
+
+        originalMaterialSelected = null;
+        selectedOBJ = null;
     }
 
 }
