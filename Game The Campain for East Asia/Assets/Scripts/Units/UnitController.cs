@@ -64,7 +64,19 @@ public class UnitController : MonoBehaviour
                 originalMaterialSelected = selectedOBJ.GetComponent<MeshRenderer>().material;
 
                 selectedOBJ.GetComponent<MeshRenderer>().material = selectedMaterial;
+
+                //start unit menu
+                UnitMenuUI.SetActive(true);
             }
+        }
+        else if (SelectAction.WasPressedThisFrame())
+        {
+            ResetLastHovered();
+
+            //unselect the selected thing
+            if (selectedOBJ != null) ResetLastSelected();
+
+            UnitMenuUI.SetActive(false);
         }
         else
         {
