@@ -69,15 +69,6 @@ public class UnitController : MonoBehaviour
                 UnitMenuUI.SetActive(true);
             }
         }
-        else if (SelectAction.WasPressedThisFrame())
-        {
-            ResetLastHovered();
-
-            //unselect the selected thing
-            if (selectedOBJ != null) ResetLastSelected();
-
-            UnitMenuUI.SetActive(false);
-        }
         else
         {
             ResetLastHovered();
@@ -97,6 +88,12 @@ public class UnitController : MonoBehaviour
 
         originalMaterialSelected = null;
         selectedOBJ = null;
+    }
+    public void RemoveUnitUiMenu()
+    {
+        ResetLastSelected();
+
+        UnitMenuUI.SetActive(false);
     }
 
 }
