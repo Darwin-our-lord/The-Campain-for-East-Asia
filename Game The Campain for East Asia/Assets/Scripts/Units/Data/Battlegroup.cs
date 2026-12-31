@@ -9,6 +9,7 @@ public class Battlegroup : ScriptableObject
 
     public string battlegroupName;
     [TextArea(2, 5)] public string battlegroupDesc;
+    public Sprite battlegroupSprite;
 
     [SerializeField] public Dictionary<Unit, int> units = new Dictionary<Unit, int>();
 

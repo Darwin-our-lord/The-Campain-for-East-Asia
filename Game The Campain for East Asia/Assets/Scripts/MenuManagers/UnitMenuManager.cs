@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public enum unitUiMenuType
 {
@@ -15,6 +17,8 @@ public enum unitUiMenuType
 public class UnitMenuManager : MonoBehaviour
 {
     [SerializeField] GameObject UnitMenuUI;
+    [SerializeField] TMP_Text UnitUINameText;
+    [SerializeField] GameObject UnitUIInfoPicture;
     [SerializeField] Dictionary<unitUiMenuType,GameObject> unitUIMenus;
 
     BattlegroupScript selectedBattlegroup;
@@ -23,6 +27,8 @@ public class UnitMenuManager : MonoBehaviour
     {
         UnitMenuUI.SetActive(true);
         selectedBattlegroup = battlegroup;
+
+        SetUnitUiMenuInfo();
     }
     public void DeactivateUnitMenu()
     {
@@ -30,6 +36,12 @@ public class UnitMenuManager : MonoBehaviour
         selectedBattlegroup = null;
     }
 
+    void SetUnitUiMenuInfo()
+    {
+        Battlegroup battlegroupInfo = selectedBattlegroup.battlegroupInfo;
+        if (battlegroupInfo.battlegroupSprite != null) UnitUIInfoPicture.GetComponent<Image>().sprite = battlegroupInfo.battlegroupSprite;
+        if(battlegroupInfo.battlegroupName != null) UnitUINameText.text = battlegroupInfo.battlegroupName;
+    }
 
     public void ChangeActiveUnitUiMenu(unitUiMenuType type)
     {
