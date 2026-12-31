@@ -5,8 +5,7 @@ using UnityEngine.InputSystem;
 
 public class UnitController : MonoBehaviour
 {
-    [SerializeField] GameObject UnitMenuUI;
-
+    [SerializeField] UnitMenuManager unitMenuManager;
     [SerializeField] LayerMask layerMask;
 
     InputAction SelectAction;
@@ -61,12 +60,14 @@ public class UnitController : MonoBehaviour
 
                 selectedOBJ = hitCollider.transform;
 
+                BattlegroupScript selectedBattlegroup = selectedOBJ.GetComponent<BattlegroupScript>();
+
                 originalMaterialSelected = selectedOBJ.GetComponent<MeshRenderer>().material;
 
                 selectedOBJ.GetComponent<MeshRenderer>().material = selectedMaterial;
 
                 //start unit menu
-                UnitMenuUI.SetActive(true);
+                unitMenuManager.ActivateUnitMenu(selectedBattlegroup);
             }
         }
         else
@@ -93,7 +94,7 @@ public class UnitController : MonoBehaviour
     {
         ResetLastSelected();
 
-        UnitMenuUI.SetActive(false);
+        unitMenuManager.DeactivateUnitMenu();
     }
 
 }

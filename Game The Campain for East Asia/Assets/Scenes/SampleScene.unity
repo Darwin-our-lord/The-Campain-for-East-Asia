@@ -862,7 +862,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8da50bcd8d765a40bc45341a263a4ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitController
-  UnitMenuUI: {fileID: 234007783}
+  unitMenuManager: {fileID: 1996103997}
   layerMask:
     serializedVersion: 2
     m_Bits: 8
@@ -4960,6 +4960,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fb3e51953be88f49aadc4e71fccea54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitMenuManager
+  UnitMenuUI: {fileID: 234007783}
   unitUIMenus:
   - key: 0
     value: {fileID: 1517650775}
