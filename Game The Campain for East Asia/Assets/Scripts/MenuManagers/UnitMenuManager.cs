@@ -9,7 +9,8 @@ public enum unitUiMenuType
     eng,
     special,
     combat,
-    recon
+    recon,
+    info
 }
 public class UnitMenuManager : MonoBehaviour
 {

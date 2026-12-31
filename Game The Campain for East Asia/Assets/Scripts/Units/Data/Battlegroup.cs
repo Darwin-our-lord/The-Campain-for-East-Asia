@@ -6,7 +6,11 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Other BattleGroup", menuName = "BattleGroups/OtherBattleGroup", order = 1)]
 public class Battlegroup : ScriptableObject
 {
-    List<(Unit, int)> units = new List<(Unit, int)>();
+
+    public string battlegroupName;
+    [TextArea(2, 5)] public string battlegroupDesc;
+
+    [SerializeField] public Dictionary<Unit, int> units = new Dictionary<Unit, int>();
 
     [Header("")]
 
